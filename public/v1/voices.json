@@ -1,0 +1,221 @@
+{
+    "version": 1,
+    "voices": [
+        {
+            "id": "RU_MALE",
+            "engine": "piper",
+            "languages": ["ru"],
+            "gender": "male",
+            "displayName": "Ruslan (RU)",
+            "sampleUrl": "https://k2-fsa.github.io/sherpa/onnx/tts/all/piper/mp3/ru_RU/vits-piper-ru_RU-ruslan-medium/0.mp3",
+            "files": [
+                {
+                    "name": "ru_RU-ruslan-medium.onnx",
+                    "url": "https://huggingface.co/csukuangfj/vits-piper-ru_RU-ruslan-medium/resolve/22c226825c24319e30cbf8a3844a240b9f6b1951/ru_RU-ruslan-medium.onnx",
+                    "sha256": "43d3e034b04abe67c9ceab09a062617260e71804f55779cc68979a7b3e434064",
+                    "size": 63201422
+                },
+                {
+                    "name": "tokens.txt",
+                    "url": "https://huggingface.co/csukuangfj/vits-piper-ru_RU-ruslan-medium/resolve/22c226825c24319e30cbf8a3844a240b9f6b1951/tokens.txt",
+                    "sha256": "87c8ef66eae5473ed0cc0366b3964c736ca6c5f676c979522ea31234e47430b9",
+                    "size": 921
+                },
+                {
+                    "name": "espeak-ng-data.tar.bz2",
+                    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/espeak-ng-data.tar.bz2",
+                    "sha256": "4135ccf82e1f40613491c0874d4945ae9e9c7840933d8e25a6f9e003d9ebf533",
+                    "size": 7252012
+                }
+            ]
+        },
+        {
+            "id": "RU_FEMALE",
+            "engine": "piper",
+            "languages": ["ru"],
+            "gender": "female",
+            "displayName": "Irina (RU)",
+            "sampleUrl": "https://k2-fsa.github.io/sherpa/onnx/tts/all/piper/mp3/ru_RU/vits-piper-ru_RU-irina-medium/0.mp3",
+            "files": [
+                {
+                    "name": "ru_RU-irina-medium.onnx",
+                    "url": "https://huggingface.co/csukuangfj/vits-piper-ru_RU-irina-medium/resolve/b095bed45c39813266edf14ffa2bade5ebfc929c/ru_RU-irina-medium.onnx",
+                    "sha256": "c88536aaa9d823b20d1225e19759553bff546bc09cbf186d9d40919665be03bc",
+                    "size": 63201422
+                },
+                {
+                    "name": "tokens.txt",
+                    "url": "https://huggingface.co/csukuangfj/vits-piper-ru_RU-irina-medium/resolve/b095bed45c39813266edf14ffa2bade5ebfc929c/tokens.txt",
+                    "sha256": "da19d3f9a439574f66c072baafced1d1c79f42d8c5981619ea9274a7ab0dbba5",
+                    "size": 899
+                },
+                {
+                    "name": "espeak-ng-data.tar.bz2",
+                    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/espeak-ng-data.tar.bz2",
+                    "sha256": "4135ccf82e1f40613491c0874d4945ae9e9c7840933d8e25a6f9e003d9ebf533",
+                    "size": 7252012
+                }
+            ]
+        },
+        {
+            "id": "EN_MALE",
+            "engine": "piper",
+            "languages": ["en"],
+            "gender": "male",
+            "displayName": "Ryan (EN)",
+            "sampleUrl": "https://k2-fsa.github.io/sherpa/onnx/tts/all/piper/mp3/en_US/vits-piper-en_US-ryan-medium/0.mp3",
+            "files": [
+                {
+                    "name": "en_US-ryan-medium.onnx",
+                    "url": "https://huggingface.co/csukuangfj/vits-piper-en_US-ryan-medium/resolve/2784cf0f7510312ed567a5d227bcbec28dcd661e/en_US-ryan-medium.onnx",
+                    "sha256": "8a4063318faeda9bf67f89d25b29cc4bd5fde8832422aa451a5d5d2647553081",
+                    "size": 63201425
+                },
+                {
+                    "name": "tokens.txt",
+                    "url": "https://huggingface.co/csukuangfj/vits-piper-en_US-ryan-medium/resolve/2784cf0f7510312ed567a5d227bcbec28dcd661e/tokens.txt",
+                    "sha256": "87c8ef66eae5473ed0cc0366b3964c736ca6c5f676c979522ea31234e47430b9",
+                    "size": 921
+                },
+                {
+                    "name": "espeak-ng-data.tar.bz2",
+                    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/espeak-ng-data.tar.bz2",
+                    "sha256": "4135ccf82e1f40613491c0874d4945ae9e9c7840933d8e25a6f9e003d9ebf533",
+                    "size": 7252012
+                }
+            ]
+        },
+        {
+            "id": "EN_FEMALE",
+            "engine": "piper",
+            "languages": ["en"],
+            "gender": "female",
+            "displayName": "Lessac (EN)",
+            "sampleUrl": "https://k2-fsa.github.io/sherpa/onnx/tts/all/piper/mp3/en_US/vits-piper-en_US-lessac-medium/0.mp3",
+            "files": [
+                {
+                    "name": "en_US-lessac-medium.onnx",
+                    "url": "https://huggingface.co/csukuangfj/vits-piper-en_US-lessac-medium/resolve/83f7470750b36549037551ef7007fa3b4b8697e0/en_US-lessac-medium.onnx",
+                    "sha256": "ea793a648ce0370665f99fbf891eae3b3a973565c72b08534bb5b2c04e8f2332",
+                    "size": 63201425
+                },
+                {
+                    "name": "tokens.txt",
+                    "url": "https://huggingface.co/csukuangfj/vits-piper-en_US-lessac-medium/resolve/83f7470750b36549037551ef7007fa3b4b8697e0/tokens.txt",
+                    "sha256": "87c8ef66eae5473ed0cc0366b3964c736ca6c5f676c979522ea31234e47430b9",
+                    "size": 921
+                },
+                {
+                    "name": "espeak-ng-data.tar.bz2",
+                    "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/espeak-ng-data.tar.bz2",
+                    "sha256": "4135ccf82e1f40613491c0874d4945ae9e9c7840933d8e25a6f9e003d9ebf533",
+                    "size": 7252012
+                }
+            ]
+        },
+        {
+            "id": "SUPERTONIC_MALE",
+            "engine": "supertonic",
+            "languages": ["ru","en"],
+            "gender": "male",
+            "displayName": "Supertonic 3 (Male)",
+            "sampleUrl": "https://k2-fsa.github.io/sherpa/onnx/tts/all/supertonic/v3/mp3/ru/sid-5-ru-0.mp3",
+            "files": [
+                {
+                    "name": "duration_predictor.int8.onnx",
+                    "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/duration_predictor.int8.onnx",
+                    "sha256": "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db",
+                    "size": 3700147
+                },
+                {
+                    "name": "text_encoder.int8.onnx",
+                    "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/text_encoder.int8.onnx",
+                    "sha256": "c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff",
+                    "size": 36416150
+                },
+                {
+                    "name": "vector_estimator.int8.onnx",
+                    "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/vector_estimator.int8.onnx",
+                    "sha256": "20cd86fa5c6effedfda0e7cffe5b0569ca401c440a0c3a1d72bf39286c0db3fd",
+                    "size": 78400833
+                },
+                {
+                    "name": "vocoder.int8.onnx",
+                    "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/vocoder.int8.onnx",
+                    "sha256": "e923d60f53f95eb1ce235f1dc33ec56d9c057823c96fa6f8acf98f32b0da6152",
+                    "size": 25991073
+                },
+                {
+                    "name": "tts.json",
+                    "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/tts.json",
+                    "sha256": "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09",
+                    "size": 8253
+                },
+                {
+                    "name": "unicode_indexer.bin",
+                    "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/unicode_indexer.bin",
+                    "sha256": "8402ca48e5189a8950138580b0fff64db6f072f24ac07cd54ba8b2fbb9883b30",
+                    "size": 262144
+                },
+                {
+                    "name": "voice.bin",
+                    "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/voice.bin",
+                    "sha256": "67d5209b0ee8ce6c74105ffbe12fe6a7628aea3b4ba2fcb308a4a67938a93ce8",
+                    "size": 517168
+                }
+            ]
+        },
+        {
+            "id": "SUPERTONIC_FEMALE",
+            "engine": "supertonic",
+            "languages": ["ru","en"],
+            "gender": "female",
+            "displayName": "Supertonic 3 (Female)",
+            "sampleUrl": "https://k2-fsa.github.io/sherpa/onnx/tts/all/supertonic/v3/mp3/ru/sid-0-ru-0.mp3",
+            "files": [
+                {
+                    "name": "duration_predictor.int8.onnx",
+                    "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/duration_predictor.int8.onnx",
+                    "sha256": "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db",
+                    "size": 3700147
+                },
+                {
+                    "name": "text_encoder.int8.onnx",
+                    "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/text_encoder.int8.onnx",
+                    "sha256": "c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff",
+                    "size": 36416150
+                },
+                {
+                    "name": "vector_estimator.int8.onnx",
+                    "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/vector_estimator.int8.onnx",
+                    "sha256": "20cd86fa5c6effedfda0e7cffe5b0569ca401c440a0c3a1d72bf39286c0db3fd",
+                    "size": 78400833
+                },
+                {
+                    "name": "vocoder.int8.onnx",
+                    "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/vocoder.int8.onnx",
+                    "sha256": "e923d60f53f95eb1ce235f1dc33ec56d9c057823c96fa6f8acf98f32b0da6152",
+                    "size": 25991073
+                },
+                {
+                    "name": "tts.json",
+                    "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/tts.json",
+                    "sha256": "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09",
+                    "size": 8253
+                },
+                {
+                    "name": "unicode_indexer.bin",
+                    "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/unicode_indexer.bin",
+                    "sha256": "8402ca48e5189a8950138580b0fff64db6f072f24ac07cd54ba8b2fbb9883b30",
+                    "size": 262144
+                },
+                {
+                    "name": "voice.bin",
+                    "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/voice.bin",
+                    "sha256": "67d5209b0ee8ce6c74105ffbe12fe6a7628aea3b4ba2fcb308a4a67938a93ce8",
+                    "size": 517168
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,4 @@
+doctrine:
+    dbal:
+        url: '%env(DATABASE_URL)%'
+        charset: utf8
