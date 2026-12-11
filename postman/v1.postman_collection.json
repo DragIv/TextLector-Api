@@ -1,0 +1,696 @@
+{
+  "info": {
+    "_postman_id": "8d59181c-b86a-4c12-8964-7668f0bda78f",
+    "name": "v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Voice Catalog",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{hostname}}/v1/voices.json",
+          "host": [
+            "{{hostname}}"
+          ],
+          "path": [
+            "v1",
+            "voices.json"
+          ]
+        },
+        "description": "### Описание\n\nВозвращает каталог скачиваемых голосов и ссылки на файлы моделей  \nЗапрос выполняется без авторизации, параметров и тела\n\n---\n\n### Ответ\n\n| Поле | Описание |\n| --- | --- |\n| version | Номер версии каталога. При каждом следующем опубликованном изменении увеличивать число на 1 |\n| voices\\[\\] | Записи голосов с полями \\[ id, engine, languages, gender, displayName, sampleUrl, files \\] |\n| voices\\[\\].id |  |\n| voices\\[\\].engine | Движок озвучки |\n| voices\\[\\].languages | Список кодов языков голоса |\n| voices\\[\\].gender | Пол голоса |\n| voices\\[\\].displayName | Название голоса для отображения в приложении |\n| voices\\[\\].sampleUrl | Ссылка на аудиообразец для прослушивания до скачивания модели |\n| voices\\[\\].files\\[\\] | Файлы голоса. Для каждого указаны  <br>\\[ name, url, size (в байтах), sha256 \\] |\n| voices\\[\\].files\\[\\].name | Имя файла, под которым приложение сохраняет его на устройстве |\n| voices\\[\\].files\\[\\].url | Прямая ссылка для скачивания файла |\n| voices\\[\\].files\\[\\].size | Точный размер файла в байтах |\n| voices\\[\\].files\\[\\].sha256 | Ожидаемая контрольная сумма файла, 64 шестнадцатеричных символа |"
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{hostname}}/v1/voices.json",
+              "host": [
+                "{{hostname}}"
+              ],
+              "path": [
+                "v1",
+                "voices.json"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Date",
+              "value": "Mon, 07 Dec 2026 13:12:37 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Length",
+              "value": "12163"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"version\": 1,\n  \"voices\": [\n    {\n      \"id\": \"RU_MALE\",\n      \"engine\": \"piper\",\n      \"languages\": [\n        \"ru\"\n      ],\n      \"gender\": \"male\",\n      \"displayName\": \"Ruslan (RU)\",\n      \"sampleUrl\": \"https://k2-fsa.github.io/sherpa/onnx/tts/all/piper/mp3/ru_RU/vits-piper-ru_RU-ruslan-medium/0.mp3\",\n      \"files\": [\n        {\n          \"name\": \"ru_RU-ruslan-medium.onnx\",\n          \"url\": \"https://huggingface.co/csukuangfj/vits-piper-ru_RU-ruslan-medium/resolve/22c226825c24319e30cbf8a3844a240b9f6b1951/ru_RU-ruslan-medium.onnx\",\n          \"sha256\": \"43d3e034b04abe67c9ceab09a062617260e71804f55779cc68979a7b3e434064\",\n          \"size\": 63201422\n        },\n        {\n          \"name\": \"tokens.txt\",\n          \"url\": \"https://huggingface.co/csukuangfj/vits-piper-ru_RU-ruslan-medium/resolve/22c226825c24319e30cbf8a3844a240b9f6b1951/tokens.txt\",\n          \"sha256\": \"87c8ef66eae5473ed0cc0366b3964c736ca6c5f676c979522ea31234e47430b9\",\n          \"size\": 921\n        },\n        {\n          \"name\": \"espeak-ng-data.tar.bz2\",\n          \"url\": \"https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/espeak-ng-data.tar.bz2\",\n          \"sha256\": \"4135ccf82e1f40613491c0874d4945ae9e9c7840933d8e25a6f9e003d9ebf533\",\n          \"size\": 7252012\n        }\n      ]\n    },\n    {\n      \"id\": \"RU_FEMALE\",\n      \"engine\": \"piper\",\n      \"languages\": [\n        \"ru\"\n      ],\n      \"gender\": \"female\",\n      \"displayName\": \"Irina (RU)\",\n      \"sampleUrl\": \"https://k2-fsa.github.io/sherpa/onnx/tts/all/piper/mp3/ru_RU/vits-piper-ru_RU-irina-medium/0.mp3\",\n      \"files\": [\n        {\n          \"name\": \"ru_RU-irina-medium.onnx\",\n          \"url\": \"https://huggingface.co/csukuangfj/vits-piper-ru_RU-irina-medium/resolve/b095bed45c39813266edf14ffa2bade5ebfc929c/ru_RU-irina-medium.onnx\",\n          \"sha256\": \"c88536aaa9d823b20d1225e19759553bff546bc09cbf186d9d40919665be03bc\",\n          \"size\": 63201422\n        },\n        {\n          \"name\": \"tokens.txt\",\n          \"url\": \"https://huggingface.co/csukuangfj/vits-piper-ru_RU-irina-medium/resolve/b095bed45c39813266edf14ffa2bade5ebfc929c/tokens.txt\",\n          \"sha256\": \"da19d3f9a439574f66c072baafced1d1c79f42d8c5981619ea9274a7ab0dbba5\",\n          \"size\": 899\n        },\n        {\n          \"name\": \"espeak-ng-data.tar.bz2\",\n          \"url\": \"https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/espeak-ng-data.tar.bz2\",\n          \"sha256\": \"4135ccf82e1f40613491c0874d4945ae9e9c7840933d8e25a6f9e003d9ebf533\",\n          \"size\": 7252012\n        }\n      ]\n    },\n    {\n      \"id\": \"EN_MALE\",\n      \"engine\": \"piper\",\n      \"languages\": [\n        \"en\"\n      ],\n      \"gender\": \"male\",\n      \"displayName\": \"Ryan (EN)\",\n      \"sampleUrl\": \"https://k2-fsa.github.io/sherpa/onnx/tts/all/piper/mp3/en_US/vits-piper-en_US-ryan-medium/0.mp3\",\n      \"files\": [\n        {\n          \"name\": \"en_US-ryan-medium.onnx\",\n          \"url\": \"https://huggingface.co/csukuangfj/vits-piper-en_US-ryan-medium/resolve/2784cf0f7510312ed567a5d227bcbec28dcd661e/en_US-ryan-medium.onnx\",\n          \"sha256\": \"8a4063318faeda9bf67f89d25b29cc4bd5fde8832422aa451a5d5d2647553081\",\n          \"size\": 63201425\n        },\n        {\n          \"name\": \"tokens.txt\",\n          \"url\": \"https://huggingface.co/csukuangfj/vits-piper-en_US-ryan-medium/resolve/2784cf0f7510312ed567a5d227bcbec28dcd661e/tokens.txt\",\n          \"sha256\": \"87c8ef66eae5473ed0cc0366b3964c736ca6c5f676c979522ea31234e47430b9\",\n          \"size\": 921\n        },\n        {\n          \"name\": \"espeak-ng-data.tar.bz2\",\n          \"url\": \"https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/espeak-ng-data.tar.bz2\",\n          \"sha256\": \"4135ccf82e1f40613491c0874d4945ae9e9c7840933d8e25a6f9e003d9ebf533\",\n          \"size\": 7252012\n        }\n      ]\n    },\n    {\n      \"id\": \"EN_FEMALE\",\n      \"engine\": \"piper\",\n      \"languages\": [\n        \"en\"\n      ],\n      \"gender\": \"female\",\n      \"displayName\": \"Lessac (EN)\",\n      \"sampleUrl\": \"https://k2-fsa.github.io/sherpa/onnx/tts/all/piper/mp3/en_US/vits-piper-en_US-lessac-medium/0.mp3\",\n      \"files\": [\n        {\n          \"name\": \"en_US-lessac-medium.onnx\",\n          \"url\": \"https://huggingface.co/csukuangfj/vits-piper-en_US-lessac-medium/resolve/83f7470750b36549037551ef7007fa3b4b8697e0/en_US-lessac-medium.onnx\",\n          \"sha256\": \"ea793a648ce0370665f99fbf891eae3b3a973565c72b08534bb5b2c04e8f2332\",\n          \"size\": 63201425\n        },\n        {\n          \"name\": \"tokens.txt\",\n          \"url\": \"https://huggingface.co/csukuangfj/vits-piper-en_US-lessac-medium/resolve/83f7470750b36549037551ef7007fa3b4b8697e0/tokens.txt\",\n          \"sha256\": \"87c8ef66eae5473ed0cc0366b3964c736ca6c5f676c979522ea31234e47430b9\",\n          \"size\": 921\n        },\n        {\n          \"name\": \"espeak-ng-data.tar.bz2\",\n          \"url\": \"https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/espeak-ng-data.tar.bz2\",\n          \"sha256\": \"4135ccf82e1f40613491c0874d4945ae9e9c7840933d8e25a6f9e003d9ebf533\",\n          \"size\": 7252012\n        }\n      ]\n    },\n    {\n      \"id\": \"SUPERTONIC_MALE\",\n      \"engine\": \"supertonic\",\n      \"languages\": [\n        \"ru\",\n        \"en\"\n      ],\n      \"gender\": \"male\",\n      \"displayName\": \"Supertonic 3 (Male)\",\n      \"sampleUrl\": \"https://k2-fsa.github.io/sherpa/onnx/tts/all/supertonic/v3/mp3/ru/sid-5-ru-0.mp3\",\n      \"files\": [\n        {\n          \"name\": \"duration_predictor.int8.onnx\",\n          \"url\": \"https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/duration_predictor.int8.onnx\",\n          \"sha256\": \"c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db\",\n          \"size\": 3700147\n        },\n        {\n          \"name\": \"text_encoder.int8.onnx\",\n          \"url\": \"https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/text_encoder.int8.onnx\",\n          \"sha256\": \"c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff\",\n          \"size\": 36416150\n        },\n        {\n          \"name\": \"vector_estimator.int8.onnx\",\n          \"url\": \"https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/vector_estimator.int8.onnx\",\n          \"sha256\": \"20cd86fa5c6effedfda0e7cffe5b0569ca401c440a0c3a1d72bf39286c0db3fd\",\n          \"size\": 78400833\n        },\n        {\n          \"name\": \"vocoder.int8.onnx\",\n          \"url\": \"https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/vocoder.int8.onnx\",\n          \"sha256\": \"e923d60f53f95eb1ce235f1dc33ec56d9c057823c96fa6f8acf98f32b0da6152\",\n          \"size\": 25991073\n        },\n        {\n          \"name\": \"tts.json\",\n          \"url\": \"https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/tts.json\",\n          \"sha256\": \"42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09\",\n          \"size\": 8253\n        },\n        {\n          \"name\": \"unicode_indexer.bin\",\n          \"url\": \"https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/unicode_indexer.bin\",\n          \"sha256\": \"8402ca48e5189a8950138580b0fff64db6f072f24ac07cd54ba8b2fbb9883b30\",\n          \"size\": 262144\n        },\n        {\n          \"name\": \"voice.bin\",\n          \"url\": \"https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/voice.bin\",\n          \"sha256\": \"67d5209b0ee8ce6c74105ffbe12fe6a7628aea3b4ba2fcb308a4a67938a93ce8\",\n          \"size\": 517168\n        }\n      ]\n    },\n    {\n      \"id\": \"SUPERTONIC_FEMALE\",\n      \"engine\": \"supertonic\",\n      \"languages\": [\n        \"ru\",\n        \"en\"\n      ],\n      \"gender\": \"female\",\n      \"displayName\": \"Supertonic 3 (Female)\",\n      \"sampleUrl\": \"https://k2-fsa.github.io/sherpa/onnx/tts/all/supertonic/v3/mp3/ru/sid-0-ru-0.mp3\",\n      \"files\": [\n        {\n          \"name\": \"duration_predictor.int8.onnx\",\n          \"url\": \"https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/duration_predictor.int8.onnx\",\n          \"sha256\": \"c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db\",\n          \"size\": 3700147\n        },\n        {\n          \"name\": \"text_encoder.int8.onnx\",\n          \"url\": \"https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/text_encoder.int8.onnx\",\n          \"sha256\": \"c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff\",\n          \"size\": 36416150\n        },\n        {\n          \"name\": \"vector_estimator.int8.onnx\",\n          \"url\": \"https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/vector_estimator.int8.onnx\",\n          \"sha256\": \"20cd86fa5c6effedfda0e7cffe5b0569ca401c440a0c3a1d72bf39286c0db3fd\",\n          \"size\": 78400833\n        },\n        {\n          \"name\": \"vocoder.int8.onnx\",\n          \"url\": \"https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/vocoder.int8.onnx\",\n          \"sha256\": \"e923d60f53f95eb1ce235f1dc33ec56d9c057823c96fa6f8acf98f32b0da6152\",\n          \"size\": 25991073\n        },\n        {\n          \"name\": \"tts.json\",\n          \"url\": \"https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/tts.json\",\n          \"sha256\": \"42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09\",\n          \"size\": 8253\n        },\n        {\n          \"name\": \"unicode_indexer.bin\",\n          \"url\": \"https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/unicode_indexer.bin\",\n          \"sha256\": \"8402ca48e5189a8950138580b0fff64db6f072f24ac07cd54ba8b2fbb9883b30\",\n          \"size\": 262144\n        },\n        {\n          \"name\": \"voice.bin\",\n          \"url\": \"https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/voice.bin\",\n          \"sha256\": \"67d5209b0ee8ce6c74105ffbe12fe6a7628aea3b4ba2fcb308a4a67938a93ce8\",\n          \"size\": 517168\n        }\n      ]\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Email",
+          "item": [
+            {
+              "name": "Request Email Code",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{email}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": "{{baseUrl}}/v1/auth/email/request",
+                "description": "### Описание\n\nСоздает одноразовый код входа и ставит письмо в очередь отправки. Используется для регистрации и повторного входа. Аккаунт создается после правильного ввода кода.\n\nЗапрос выполняется без авторизации. Тело запроса: JSON.\n\n---\n\n### Тело запроса\n\n| Поле | Описание |\n| --- | --- |\n| `email` | Обязательная строка. Email получателя кода. |\n\n---\n\n### Ответ\n\n202 Accepted. Запрос принят, письмо отправляется отдельно через очередь.\n\n| Поле | Описание |\n| --- | --- |\n| `challengeId` | UUID проверки. Передается вместе с кодом в Verify Email Code. |\n| `expiresAt` | Срок кода: Unix-время в миллисекундах UTC. Код действует 10 минут от создания. |\n| `resendAfter` | Пауза перед повторной отправкой в секундах: 60. |\n\n---\n\n### Ошибки\n\n| Код | Описание |\n| --- | --- |\n| 400 | Некорректный JSON. |\n| 422 | Email отсутствует или имеет неверный формат. |\n| 429 | Превышен лимит запросов. Retry-After содержит время ожидания в секундах. |\n\nПроверяются лимиты по почте, IP и общий лимит отправок. challengeId сохраняется в окружении автоматически."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 202', function () { pm.response.to.have.status(202); });",
+                      "if (pm.response.code === 202) {",
+                      "  const body = pm.response.json();",
+                      "  pm.test('Получены ID проверки и срок кода', function () {",
+                      "    pm.expect(body.challengeId).to.match(/^[0-9a-f-]{36}$/i);",
+                      "    pm.expect(body.expiresAt).to.be.above(Date.now());",
+                      "    pm.expect(body.resendAfter).to.eql(60);",
+                      "  });",
+                      "  pm.environment.set('challengeId', body.challengeId);",
+                      "  pm.environment.unset('code');",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "response": [
+                {
+                  "name": "202 Accepted",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"email\": \"{{email}}\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": "{{baseUrl}}/v1/auth/email/request",
+                    "description": "## Описание\n\nСоздает одноразовый код входа и ставит письмо в очередь отправки. Используется для регистрации и повторного входа. Аккаунт создается после правильного ввода кода.\n\nЗапрос выполняется без авторизации. Тело запроса: JSON.\n\n## Тело запроса\n\n| Поле | Описание |\n| --- | --- |\n| `email` | Обязательная строка. Email получателя кода. |\n\n## Ответ\n\n202 Accepted. Запрос принят, письмо отправляется отдельно через очередь.\n\n| Поле | Описание |\n| --- | --- |\n| `challengeId` | UUID проверки. Передается вместе с кодом в Verify Email Code. |\n| `expiresAt` | Срок кода: Unix-время в миллисекундах UTC. Код действует 10 минут от создания. |\n| `resendAfter` | Пауза перед повторной отправкой в секундах: 60. |\n\n## Ошибки\n\n| Код | Описание |\n| --- | --- |\n| 400 | Некорректный JSON. |\n| 422 | Email отсутствует или имеет неверный формат. |\n| 429 | Превышен лимит запросов. Retry-After содержит время ожидания в секундах. |\n\nПроверяются лимиты по почте, IP и общий лимит отправок. challengeId сохраняется в окружении автоматически."
+                  },
+                  "status": "Accepted",
+                  "code": 202,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"challengeId\": \"019b0e08-4321-7000-8000-0123456789ab\",\n  \"expiresAt\": 1796991000000,\n  \"resendAfter\": 60\n}"
+                },
+                {
+                  "name": "422 Unprocessable Entity",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"email\": \"{{email}}\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": "{{baseUrl}}/v1/auth/email/request",
+                    "description": "## Описание\n\nСоздает одноразовый код входа и ставит письмо в очередь отправки. Используется для регистрации и повторного входа. Аккаунт создается после правильного ввода кода.\n\nЗапрос выполняется без авторизации. Тело запроса: JSON.\n\n## Тело запроса\n\n| Поле | Описание |\n| --- | --- |\n| `email` | Обязательная строка. Email получателя кода. |\n\n## Ответ\n\n202 Accepted. Запрос принят, письмо отправляется отдельно через очередь.\n\n| Поле | Описание |\n| --- | --- |\n| `challengeId` | UUID проверки. Передается вместе с кодом в Verify Email Code. |\n| `expiresAt` | Срок кода: Unix-время в миллисекундах UTC. Код действует 10 минут от создания. |\n| `resendAfter` | Пауза перед повторной отправкой в секундах: 60. |\n\n## Ошибки\n\n| Код | Описание |\n| --- | --- |\n| 400 | Некорректный JSON. |\n| 422 | Email отсутствует или имеет неверный формат. |\n| 429 | Превышен лимит запросов. Retry-After содержит время ожидания в секундах. |\n\nПроверяются лимиты по почте, IP и общий лимит отправок. challengeId сохраняется в окружении автоматически."
+                  },
+                  "status": "Unprocessable Entity",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"type\": \"https://symfony.com/errors/validation\",\n  \"title\": \"Validation Failed\",\n  \"status\": 422,\n  \"detail\": \"email: This value is not a valid email address.\"\n}"
+                },
+                {
+                  "name": "429 Too Many Requests",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"email\": \"{{email}}\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": "{{baseUrl}}/v1/auth/email/request",
+                    "description": "## Описание\n\nСоздает одноразовый код входа и ставит письмо в очередь отправки. Используется для регистрации и повторного входа. Аккаунт создается после правильного ввода кода.\n\nЗапрос выполняется без авторизации. Тело запроса: JSON.\n\n## Тело запроса\n\n| Поле | Описание |\n| --- | --- |\n| `email` | Обязательная строка. Email получателя кода. |\n\n## Ответ\n\n202 Accepted. Запрос принят, письмо отправляется отдельно через очередь.\n\n| Поле | Описание |\n| --- | --- |\n| `challengeId` | UUID проверки. Передается вместе с кодом в Verify Email Code. |\n| `expiresAt` | Срок кода: Unix-время в миллисекундах UTC. Код действует 10 минут от создания. |\n| `resendAfter` | Пауза перед повторной отправкой в секундах: 60. |\n\n## Ошибки\n\n| Код | Описание |\n| --- | --- |\n| 400 | Некорректный JSON. |\n| 422 | Email отсутствует или имеет неверный формат. |\n| 429 | Превышен лимит запросов. Retry-After содержит время ожидания в секундах. |\n\nПроверяются лимиты по почте, IP и общий лимит отправок. challengeId сохраняется в окружении автоматически."
+                  },
+                  "status": "Too Many Requests",
+                  "code": 429,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    },
+                    {
+                      "key": "Retry-After",
+                      "value": "60"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Too Many Requests\",\n  \"status\": 429,\n  \"detail\": \"Too many requests. Try again later.\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Verify Email Code",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"challengeId\": \"{{challengeId}}\",\n  \"code\": \"{{code}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": "{{baseUrl}}/v1/auth/email/verify",
+                "description": "### Описание\n\nПроверяет код из письма. При первом входе создает аккаунт, затем создает сессию и возвращает токены.\n\nЗапрос выполняется без авторизации. Тело запроса: JSON.\n\n---\n\n### Тело запроса\n\n| Поле | Описание |\n| --- | --- |\n| `challengeId` | Обязательная строка UUID. ID из ответа Request Email Code. |\n| `code` | Обязательная строка из шести цифр. Код из письма, включая начальные нули. |\n\n---\n\n### Ответ\n\n200 OK.\n\n| Поле | Описание |\n| --- | --- |\n| `accessToken` | JWT для защищенных запросов. Передается в заголовке Authorization: Bearer. |\n| `refreshToken` | Токен обновления сессии. Хранить в защищенном хранилище приложения. |\n| `tokenType` | Тип токена: Bearer. |\n| `expiresIn` | Срок access-токена в секундах: 3600, то есть один час. |\n| `refreshExpiresAt` | Срок refresh-токена: Unix-время в миллисекундах UTC. |\n\n---\n\n### Ошибки\n\n| Код | Описание |\n| --- | --- |\n| 400 | Код неверный, просрочен, уже использован, заменен новым или исчерпаны 5 попыток. |\n| 422 | Неверный формат challengeId или code, отсутствует обязательное поле. |\n| 429 | Превышен лимит проверок по IP. |\n\nПосле успешной проверки код больше не принимается. Токены сохраняются в окружении автоматически."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                      "if (pm.response.code === 200) {",
+                      "  const body = pm.response.json();",
+                      "  pm.test('Токены и срок access присутствуют', function () {",
+                      "    pm.expect(body.accessToken).to.be.a('string').and.not.empty;",
+                      "    pm.expect(body.refreshToken).to.match(/^[a-f0-9]{64}$/);",
+                      "    pm.expect(body.tokenType).to.eql('Bearer');",
+                      "    pm.expect(body.expiresIn).to.eql(3600);",
+                      "  });",
+                      "  pm.environment.set('accessToken', body.accessToken);",
+                      "  pm.environment.set('refreshToken', body.refreshToken);",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "response": [
+                {
+                  "name": "200 OK",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"challengeId\": \"{{challengeId}}\",\n  \"code\": \"{{code}}\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": "{{baseUrl}}/v1/auth/email/verify",
+                    "description": "## Описание\n\nПроверяет код из письма. При первом входе создает аккаунт, затем создает сессию и возвращает токены.\n\nЗапрос выполняется без авторизации. Тело запроса: JSON.\n\n## Тело запроса\n\n| Поле | Описание |\n| --- | --- |\n| `challengeId` | Обязательная строка UUID. ID из ответа Request Email Code. |\n| `code` | Обязательная строка из шести цифр. Код из письма, включая начальные нули. |\n\n## Ответ\n\n200 OK.\n\n| Поле | Описание |\n| --- | --- |\n| `accessToken` | JWT для защищенных запросов. Передается в заголовке Authorization: Bearer. |\n| `refreshToken` | Токен обновления сессии. Хранить в защищенном хранилище приложения. |\n| `tokenType` | Тип токена: Bearer. |\n| `expiresIn` | Срок access-токена в секундах: 3600, то есть один час. |\n| `refreshExpiresAt` | Срок refresh-токена: Unix-время в миллисекундах UTC. |\n\n## Ошибки\n\n| Код | Описание |\n| --- | --- |\n| 400 | Код неверный, просрочен, уже использован, заменен новым или исчерпаны 5 попыток. |\n| 422 | Неверный формат challengeId или code, отсутствует обязательное поле. |\n| 429 | Превышен лимит проверок по IP. |\n\nПосле успешной проверки код больше не принимается. Токены сохраняются в окружении автоматически."
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"accessToken\": \"<access JWT>\",\n  \"refreshToken\": \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\",\n  \"tokenType\": \"Bearer\",\n  \"expiresIn\": 3600,\n  \"refreshExpiresAt\": 1799582400000\n}"
+                },
+                {
+                  "name": "400 Bad Request",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"challengeId\": \"{{challengeId}}\",\n  \"code\": \"{{code}}\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": "{{baseUrl}}/v1/auth/email/verify",
+                    "description": "## Описание\n\nПроверяет код из письма. При первом входе создает аккаунт, затем создает сессию и возвращает токены.\n\nЗапрос выполняется без авторизации. Тело запроса: JSON.\n\n## Тело запроса\n\n| Поле | Описание |\n| --- | --- |\n| `challengeId` | Обязательная строка UUID. ID из ответа Request Email Code. |\n| `code` | Обязательная строка из шести цифр. Код из письма, включая начальные нули. |\n\n## Ответ\n\n200 OK.\n\n| Поле | Описание |\n| --- | --- |\n| `accessToken` | JWT для защищенных запросов. Передается в заголовке Authorization: Bearer. |\n| `refreshToken` | Токен обновления сессии. Хранить в защищенном хранилище приложения. |\n| `tokenType` | Тип токена: Bearer. |\n| `expiresIn` | Срок access-токена в секундах: 3600, то есть один час. |\n| `refreshExpiresAt` | Срок refresh-токена: Unix-время в миллисекундах UTC. |\n\n## Ошибки\n\n| Код | Описание |\n| --- | --- |\n| 400 | Код неверный, просрочен, уже использован, заменен новым или исчерпаны 5 попыток. |\n| 422 | Неверный формат challengeId или code, отсутствует обязательное поле. |\n| 429 | Превышен лимит проверок по IP. |\n\nПосле успешной проверки код больше не принимается. Токены сохраняются в окружении автоматически."
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Bad Request\",\n  \"status\": 400,\n  \"detail\": \"The code is invalid, expired or no longer available.\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Session",
+          "item": [
+            {
+              "name": "Refresh Session",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": "{{baseUrl}}/v1/auth/refresh",
+                "description": "### Описание\n\nОбновляет токены действующей сессии. Позволяет продолжать работу после окончания срока access-токена без нового входа по почте.\n\nAccess-токен в заголовке не требуется. Тело запроса: JSON.\n\n---\n\n### Тело запроса\n\n| Поле | Описание |\n| --- | --- |\n| `refreshToken` | Обязательная строка из 64 шестнадцатеричных символов. Текущий refresh-токен сессии. |\n\n---\n\n### Ответ\n\n200 OK.\n\n| Поле | Описание |\n| --- | --- |\n| `accessToken` | JWT для защищенных запросов. Передается в заголовке Authorization: Bearer. |\n| `refreshToken` | Токен обновления сессии. Хранить в защищенном хранилище приложения. |\n| `tokenType` | Тип токена: Bearer. |\n| `expiresIn` | Срок access-токена в секундах: 3600, то есть один час. |\n| `refreshExpiresAt` | Срок refresh-токена: Unix-время в миллисекундах UTC. |\n\n---\n\n### Ошибки\n\n| Код | Описание |\n| --- | --- |\n| 401 | Refresh-токен недействителен, уже заменен, просрочен или сессия завершена. |\n| 422 | Refresh-токен отсутствует или имеет неверный формат. |\n| 429 | Превышен лимит обновлений по IP или сессии. |\n\nСохраните новую пару токенов. Старый refresh-токен больше не работает. Срок refresh продлевается на 30 дней от обновления. В окружении токены заменяются автоматически."
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.environment.set('previousRefreshToken', pm.environment.get('refreshToken'));"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                      "if (pm.response.code === 200) {",
+                      "  const body = pm.response.json();",
+                      "  pm.test('Токены и срок access присутствуют', function () {",
+                      "    pm.expect(body.accessToken).to.be.a('string').and.not.empty;",
+                      "    pm.expect(body.refreshToken).to.match(/^[a-f0-9]{64}$/);",
+                      "    pm.expect(body.tokenType).to.eql('Bearer');",
+                      "    pm.expect(body.expiresIn).to.eql(3600);",
+                      "  });",
+                      "  pm.environment.set('accessToken', body.accessToken);",
+                      "  pm.environment.set('refreshToken', body.refreshToken);",
+                      "}",
+                      "if (pm.response.code === 200) { pm.test('Refresh заменен', function () { pm.expect(pm.response.json().refreshToken).not.to.eql(pm.environment.get('previousRefreshToken')); }); }"
+                    ]
+                  }
+                }
+              ],
+              "response": [
+                {
+                  "name": "200 OK",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": "{{baseUrl}}/v1/auth/refresh",
+                    "description": "## Описание\n\nОбновляет токены действующей сессии. Позволяет продолжать работу после окончания срока access-токена без нового входа по почте.\n\nAccess-токен в заголовке не требуется. Тело запроса: JSON.\n\n## Тело запроса\n\n| Поле | Описание |\n| --- | --- |\n| `refreshToken` | Обязательная строка из 64 шестнадцатеричных символов. Текущий refresh-токен сессии. |\n\n## Ответ\n\n200 OK.\n\n| Поле | Описание |\n| --- | --- |\n| `accessToken` | JWT для защищенных запросов. Передается в заголовке Authorization: Bearer. |\n| `refreshToken` | Токен обновления сессии. Хранить в защищенном хранилище приложения. |\n| `tokenType` | Тип токена: Bearer. |\n| `expiresIn` | Срок access-токена в секундах: 3600, то есть один час. |\n| `refreshExpiresAt` | Срок refresh-токена: Unix-время в миллисекундах UTC. |\n\n## Ошибки\n\n| Код | Описание |\n| --- | --- |\n| 401 | Refresh-токен недействителен, уже заменен, просрочен или сессия завершена. |\n| 422 | Refresh-токен отсутствует или имеет неверный формат. |\n| 429 | Превышен лимит обновлений по IP или сессии. |\n\nСохраните новую пару токенов. Старый refresh-токен больше не работает. Срок refresh продлевается на 30 дней от обновления. В окружении токены заменяются автоматически."
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"accessToken\": \"<access JWT>\",\n  \"refreshToken\": \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\",\n  \"tokenType\": \"Bearer\",\n  \"expiresIn\": 3600,\n  \"refreshExpiresAt\": 1799582400000\n}"
+                },
+                {
+                  "name": "401 Unauthorized",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": "{{baseUrl}}/v1/auth/refresh",
+                    "description": "## Описание\n\nОбновляет токены действующей сессии. Позволяет продолжать работу после окончания срока access-токена без нового входа по почте.\n\nAccess-токен в заголовке не требуется. Тело запроса: JSON.\n\n## Тело запроса\n\n| Поле | Описание |\n| --- | --- |\n| `refreshToken` | Обязательная строка из 64 шестнадцатеричных символов. Текущий refresh-токен сессии. |\n\n## Ответ\n\n200 OK.\n\n| Поле | Описание |\n| --- | --- |\n| `accessToken` | JWT для защищенных запросов. Передается в заголовке Authorization: Bearer. |\n| `refreshToken` | Токен обновления сессии. Хранить в защищенном хранилище приложения. |\n| `tokenType` | Тип токена: Bearer. |\n| `expiresIn` | Срок access-токена в секундах: 3600, то есть один час. |\n| `refreshExpiresAt` | Срок refresh-токена: Unix-время в миллисекундах UTC. |\n\n## Ошибки\n\n| Код | Описание |\n| --- | --- |\n| 401 | Refresh-токен недействителен, уже заменен, просрочен или сессия завершена. |\n| 422 | Refresh-токен отсутствует или имеет неверный формат. |\n| 429 | Превышен лимит обновлений по IP или сессии. |\n\nСохраните новую пару токенов. Старый refresh-токен больше не работает. Срок refresh продлевается на 30 дней от обновления. В окружении токены заменяются автоматически."
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"type\": \"about:blank\",\n  \"title\": \"Unauthorized\",\n  \"status\": 401,\n  \"detail\": \"The session cannot be refreshed. Sign in again.\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Logout",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": "{{baseUrl}}/v1/auth/logout",
+                "description": "### Описание\n\nЗавершает текущую сессию пользователя. Ее access- и refresh-токены больше не принимаются. Другие сессии пользователя продолжают работать.\n\n---\n\n### Авторизация\n\nЗаголовок Authorization: Bearer {{accessToken}}. Используется действующий access-токен текущей сессии.\n\nЗапрос выполняется без параметров и тела.\n\n---\n\n### Ответ\n\n204 No Content. Тело ответа отсутствует.\n\n---\n\n### Ошибки\n\n| Код | Описание |\n| --- | --- |\n| 401 | Access-токен отсутствует, недействителен, просрочен или сессия уже завершена. |"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 204', function () { pm.response.to.have.status(204); });",
+                      "if (pm.response.code === 204) {",
+                      "  pm.test('Ответ без тела', function () { pm.expect(pm.response.text()).to.eql(''); });",
+                      "  pm.environment.set('loggedOutAccessToken', pm.environment.get('accessToken'));",
+                      "  pm.environment.set('loggedOutRefreshToken', pm.environment.get('refreshToken'));",
+                      "  pm.environment.unset('accessToken');",
+                      "  pm.environment.unset('refreshToken');",
+                      "}"
+                    ]
+                  }
+                }
+              ],
+              "response": [
+                {
+                  "name": "204 No Content",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{accessToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "url": "{{baseUrl}}/v1/auth/logout",
+                    "description": "## Описание\n\nЗавершает текущую сессию пользователя. Ее access- и refresh-токены больше не принимаются. Другие сессии пользователя продолжают работать.\n\n## Авторизация\n\nЗаголовок Authorization: Bearer {{accessToken}}. Используется действующий access-токен текущей сессии.\n\nЗапрос выполняется без параметров и тела.\n\n## Ответ\n\n204 No Content. Тело ответа отсутствует.\n\n## Ошибки\n\n| Код | Описание |\n| --- | --- |\n| 401 | Access-токен отсутствует, недействителен, просрочен или сессия уже завершена. |"
+                  },
+                  "status": "No Content",
+                  "code": 204,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": ""
+                },
+                {
+                  "name": "401 Unauthorized",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{accessToken}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "url": "{{baseUrl}}/v1/auth/logout",
+                    "description": "## Описание\n\nЗавершает текущую сессию пользователя. Ее access- и refresh-токены больше не принимаются. Другие сессии пользователя продолжают работать.\n\n## Авторизация\n\nЗаголовок Authorization: Bearer {{accessToken}}. Используется действующий access-токен текущей сессии.\n\nЗапрос выполняется без параметров и тела.\n\n## Ответ\n\n204 No Content. Тело ответа отсутствует.\n\n## Ошибки\n\n| Код | Описание |\n| --- | --- |\n| 401 | Access-токен отсутствует, недействителен, просрочен или сессия уже завершена. |"
+                  },
+                  "status": "Unauthorized",
+                  "code": 401,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-store"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"code\": \"authentication_required\",\n  \"message\": \"A Bearer access token is required.\"\n}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

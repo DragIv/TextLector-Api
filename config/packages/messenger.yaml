@@ -1,0 +1,38 @@
+framework:
+    messenger:
+        failure_transport: auth_failed
+        transports:
+            auth_mail:
+                dsn: '%env(MESSENGER_AMQP_DSN)%'
+                options:
+                    confirm_timeout: 5
+                    connect_timeout: 3
+                    read_timeout: 5
+                    write_timeout: 5
+                    exchange:
+                        name: auth_mail
+                        type: direct
+                        default_publish_routing_key: auth_mail
+                    queues:
+                        auth_mail:
+                            binding_keys: [auth_mail]
+                retry_strategy:
+                    max_retries: 2
+                    delay: 5000
+                    multiplier: 2
+            auth_failed:
+                dsn: '%env(MESSENGER_AMQP_DSN)%'
+                options:
+                    confirm_timeout: 5
+                    connect_timeout: 3
+                    read_timeout: 5
+                    write_timeout: 5
+                    exchange:
+                        name: auth_failed
+                        type: direct
+                        default_publish_routing_key: auth_failed
+                    queues:
+                        auth_failed:
+                            binding_keys: [auth_failed]
+        routing:
+            App\Dto\Auth\SendLoginCode: auth_mail

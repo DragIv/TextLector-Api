@@ -1,0 +1,17 @@
+security:
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+        auth_public:
+            pattern: ^/v1/auth/(email/(request|verify)|refresh)$
+            security: false
+        api:
+            pattern: ^/v1/
+            stateless: true
+            custom_authenticators:
+                - App\Security\AccessTokenAuthenticator
+            entry_point: App\Security\AccessTokenAuthenticator
+    access_control:
+        - { path: ^/v1/voices\.json$, roles: PUBLIC_ACCESS }
+        - { path: ^/v1/, roles: IS_AUTHENTICATED_FULLY }
