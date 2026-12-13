@@ -28,6 +28,11 @@ final class UserRepository extends ServiceEntityRepository
         return $user;
     }
 
+    public function remove(User $user): void
+    {
+        $this->getEntityManager()->remove($user);
+    }
+
     private function lockEmail(string $email): void
     {
         $this->getEntityManager()->getConnection()->executeQuery(

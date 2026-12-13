@@ -47,6 +47,13 @@ final class EmailLoginChallengeRepository extends ServiceEntityRepository
         return $query->setLockMode(LockMode::PESSIMISTIC_WRITE)->getOneOrNullResult();
     }
 
+    public function deleteForEmail(string $email): void
+    {
+        $this->lockEmail($email);
+        $this->getEntityManager()->createQuery('DELETE FROM '.EmailLoginChallenge::class.' challenge WHERE challenge.email = :email')
+            ->setParameter('email', $email)->execute();
+    }
+
     public function deleteExpired(int $now): int
     {
         return $this->getEntityManager()->createQuery('DELETE FROM '.EmailLoginChallenge::class.' challenge WHERE challenge.expiresAt <= :now')
