@@ -102,7 +102,7 @@ final readonly class LibrarySyncService
                 'sourceType' => is_string($value) && preg_match('/^(manual|txt|pdf|epub|fb2|docx|camera|url)$/D', $value) === 1,
                 'isFavorite' => is_bool($value),
                 'createdAt', 'lastOpenedAt' => is_int($value) && $value >= 0 && $value <= $latestAllowedTime,
-                'wordCount', 'estimatedReadingMinutes', 'totalParagraphs' => is_int($value) && $value >= 0 && $value <= 2147483647,
+                'wordCount', 'estimatedReadingMinutes', 'totalParagraphs', 'lastParagraphIndex' => is_int($value) && $value >= 0 && $value <= 2147483647,
                 default => false,
             };
             if (!$valid) {
