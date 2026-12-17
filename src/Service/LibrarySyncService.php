@@ -7,7 +7,9 @@ namespace App\Service;
 use App\Dto\Sync\SyncLibrary;
 use App\Entity\Document;
 use App\Entity\User;
+use App\Entity\UserSettings;
 use App\Repository\DocumentRepository;
+use App\Repository\UserSettingsRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
@@ -19,6 +21,7 @@ final readonly class LibrarySyncService
     public function __construct(
         private EntityManagerInterface $entityManager,
         private DocumentRepository $documents,
+        private UserSettingsRepository $settings,
         private ClockInterface $clock,
     ) {
     }
@@ -35,13 +38,24 @@ final readonly class LibrarySyncService
 
         return $this->entityManager->wrapInTransaction(function () use ($user, $dto): array {
             $this->documents->lockLibrary($user);
-            $revision = $this->documents->getRevision($user);
+            $settings = $this->settings->findForUser($user);
+            $revision = max($this->documents->getRevision($user), $settings?->getRevision() ?? 0);
             $after = $dto->cursor === null ? 0 : (int) substr($dto->cursor, 2);
             if ($after > $revision) {
                 throw new BadRequestHttpException('The cursor is ahead of this library. Start with a null cursor.');
             }
 
             foreach ($dto->changes as $change) {
+                if ($change['entity'] === 'settings') {
+                    $settings ??= new UserSettings($user);
+                    if ($settings->merge($change['fields'], $change['updatedAt'])) {
+                        $settings->setRevision(++$revision);
+                        $this->entityManager->persist($settings);
+                    }
+
+                    continue;
+                }
+
                 $id = Uuid::fromString($change['id'])->toRfc4122();
                 $document = $this->documents->findDocument($user, $id);
                 if ($document === null) {
@@ -61,18 +75,30 @@ final readonly class LibrarySyncService
                 }
             }
 
-            $documents = $this->documents->findChanges($user, $after);
-            $cursor = $documents === [] ? $after : $documents[array_key_last($documents)]->getRevision();
+            $changes = [];
+            foreach ($this->documents->findChanges($user, $after) as $document) {
+                $changes[$document->getRevision()] = $document->toArray();
+            }
+            if ($settings !== null && $settings->getRevision() > $after) {
+                $changes[$settings->getRevision()] = $settings->toArray();
+            }
+            ksort($changes, SORT_NUMERIC);
 
             return [
-                'cursor' => 'c_'.$cursor,
-                'changes' => array_map(static fn (Document $document): array => $document->toArray(), $documents),
+                'cursor' => 'c_'.$revision,
+                'changes' => array_values($changes),
             ];
         });
     }
 
     private function validateChange(array $change, int $latestAllowedTime): void
     {
+        if (($change['entity'] ?? null) === 'settings') {
+            $this->validateSettingsChange($change, $latestAllowedTime);
+
+            return;
+        }
+
         if (array_diff(array_keys($change), ['entity', 'id', 'updatedAt', 'fields', 'deletedAt']) !== []
             || ($change['entity'] ?? null) !== 'document'
             || !is_string($change['id'] ?? null) || !Uuid::isValid($change['id'])) {
@@ -81,9 +107,7 @@ final readonly class LibrarySyncService
 
         $deleted = array_key_exists('deletedAt', $change);
         $timestamp = $deleted ? $change['deletedAt'] : ($change['updatedAt'] ?? null);
-        if (!is_int($timestamp) || $timestamp <= 0 || $timestamp > $latestAllowedTime) {
-            throw new UnprocessableEntityHttpException('Change time must be UTC milliseconds, at most five minutes in the future.');
-        }
+        $this->validateTimestamp($timestamp, $latestAllowedTime);
         if ($deleted) {
             if (array_key_exists('fields', $change) || array_key_exists('updatedAt', $change)) {
                 throw new UnprocessableEntityHttpException('A deletion accepts only entity, id and deletedAt.');
@@ -108,6 +132,37 @@ final readonly class LibrarySyncService
             if (!$valid) {
                 throw new UnprocessableEntityHttpException('Unknown document field or invalid value: '.$name);
             }
+        }
+    }
+
+    private function validateSettingsChange(array $change, int $latestAllowedTime): void
+    {
+        if (array_diff(array_keys($change), ['entity', 'updatedAt', 'fields']) !== []) {
+            throw new UnprocessableEntityHttpException('A settings change accepts only entity, updatedAt and fields.');
+        }
+        $this->validateTimestamp($change['updatedAt'] ?? null, $latestAllowedTime);
+
+        $fields = $change['fields'] ?? null;
+        if (!is_array($fields) || $fields === []) {
+            throw new UnprocessableEntityHttpException('Settings fields must be a non-empty object.');
+        }
+        foreach ($fields as $name => $value) {
+            $valid = match ($name) {
+                'speechSpeed' => (is_int($value) || is_float($value)) && $value >= 0.5 && $value <= 2,
+                'fontSize' => is_int($value) && $value >= 12 && $value <= 24,
+                'themeMode' => in_array($value, ['system', 'light', 'dark'], true),
+                default => false,
+            };
+            if (!$valid) {
+                throw new UnprocessableEntityHttpException('Unknown settings field or invalid value: '.$name);
+            }
+        }
+    }
+
+    private function validateTimestamp(mixed $timestamp, int $latestAllowedTime): void
+    {
+        if (!is_int($timestamp) || $timestamp <= 0 || $timestamp > $latestAllowedTime) {
+            throw new UnprocessableEntityHttpException('Change time must be UTC milliseconds, at most five minutes in the future.');
         }
     }
 }
