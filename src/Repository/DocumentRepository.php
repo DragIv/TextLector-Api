@@ -28,12 +28,17 @@ final class DocumentRepository extends ServiceEntityRepository
         }
     }
 
-    public function getRevision(User $user): int
+    public function getLastSyncRevision(User $user): int
     {
-        return (int) $this->createQueryBuilder('document')
-            ->select('MAX(document.revision)')
-            ->where('document.user = :user')->setParameter('user', $user)
-            ->getQuery()->getSingleScalarResult();
+        return (int) $this->getEntityManager()->getConnection()->fetchOne(
+            'SELECT GREATEST(
+                (SELECT MAX(revision) FROM documents WHERE user_id = :user),
+                (SELECT revision FROM user_settings WHERE user_id = :user),
+                (SELECT MAX(revision) FROM pronunciation_rules WHERE user_id = :user),
+                0
+            )',
+            ['user' => $user->getId()],
+        );
     }
 
     public function findDocument(User $user, string $id): ?Document

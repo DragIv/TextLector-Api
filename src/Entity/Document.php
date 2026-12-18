@@ -28,6 +28,9 @@ class Document
     #[ORM\Column(type: Types::BIGINT)]
     private int $revision = 0;
 
+    #[ORM\Column(name: 'content_version', type: Types::BIGINT, nullable: true)]
+    private ?int $contentVersion = null;
+
     public function __construct(
         #[ORM\Id]
         #[ORM\ManyToOne(targetEntity: User::class)]
@@ -89,18 +92,29 @@ class Document
         return $this->revision;
     }
 
+    public function setContentVersion(int $revision): void
+    {
+        $this->contentVersion = $revision;
+        $this->revision = $revision;
+    }
+
     public function toArray(): array
     {
         if ($this->deletedAt !== null) {
             return ['entity' => 'document', 'id' => $this->id, 'deletedAt' => $this->deletedAt];
         }
 
-        return [
+        $document = [
             'entity' => 'document',
             'id' => $this->id,
             'updatedAt' => $this->updatedAt,
             'fields' => $this->fields,
             'fieldUpdatedAt' => $this->fieldUpdatedAt,
         ];
+        if ($this->contentVersion !== null) {
+            $document['contentVersion'] = $this->contentVersion;
+        }
+
+        return $document;
     }
 }

@@ -28,13 +28,16 @@ final readonly class DocumentContentService
             $this->documents->lockLibrary($user);
             $document = $this->findDocument($user, $id);
             $content = $this->contents->findForDocument($document);
-            if ($content === null) {
-                $this->entityManager->persist(new DocumentContent(Uuid::v7()->toRfc4122(), $document, $bytes));
-
+            if ($content !== null && $content->read() === $bytes) {
                 return;
             }
 
-            $content->replace($bytes);
+            if ($content === null) {
+                $this->entityManager->persist(new DocumentContent(Uuid::v7()->toRfc4122(), $document, $bytes));
+            } else {
+                $content->replace($bytes);
+            }
+            $document->setContentVersion($this->documents->getLastSyncRevision($user) + 1);
         });
     }
 

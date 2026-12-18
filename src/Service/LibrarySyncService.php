@@ -43,11 +43,7 @@ final readonly class LibrarySyncService
         return $this->entityManager->wrapInTransaction(function () use ($user, $dto): array {
             $this->documents->lockLibrary($user);
             $settings = $this->settings->findForUser($user);
-            $revision = max(
-                $this->documents->getRevision($user),
-                $settings?->getRevision() ?? 0,
-                $this->pronunciationRules->getRevision($user),
-            );
+            $revision = $this->documents->getLastSyncRevision($user);
             $after = $dto->cursor === null ? 0 : (int) substr($dto->cursor, 2);
             if ($after > $revision) {
                 throw new BadRequestHttpException('The cursor is ahead of this library. Start with a null cursor.');

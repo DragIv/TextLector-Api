@@ -16,14 +16,6 @@ final class PronunciationRuleRepository extends ServiceEntityRepository
         parent::__construct($registry, PronunciationRule::class);
     }
 
-    public function getRevision(User $user): int
-    {
-        return (int) $this->createQueryBuilder('rule')
-            ->select('MAX(rule.revision)')
-            ->where('rule.user = :user')->setParameter('user', $user)
-            ->getQuery()->getSingleScalarResult();
-    }
-
     public function findRule(User $user, string $id): ?PronunciationRule
     {
         return $this->findOneBy(['user' => $user, 'id' => $id]);
