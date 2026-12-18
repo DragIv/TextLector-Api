@@ -74,6 +74,11 @@ class Document
         return true;
     }
 
+    public function isDeleted(): bool
+    {
+        return $this->deletedAt !== null;
+    }
+
     public function setRevision(int $revision): void
     {
         $this->revision = $revision;

@@ -25,6 +25,7 @@ final readonly class LibrarySyncService
         private DocumentRepository $documents,
         private PronunciationRuleRepository $pronunciationRules,
         private UserSettingsRepository $settings,
+        private DocumentContentService $contents,
         private ClockInterface $clock,
     ) {
     }
@@ -73,6 +74,7 @@ final readonly class LibrarySyncService
                 }
 
                 $document = $this->documents->findDocument($user, $id);
+                $alreadyExists = $document !== null;
                 if ($document === null) {
                     if (!isset($change['deletedAt']) && count(array_intersect(['title', 'sourceType', 'createdAt'], array_keys($change['fields']))) !== 3) {
                         throw new UnprocessableEntityHttpException('A new document requires title, sourceType and createdAt.');
@@ -84,6 +86,9 @@ final readonly class LibrarySyncService
                     ? $document->delete($change['deletedAt'])
                     : $document->merge($change['fields'], $change['updatedAt']);
                 if ($changed) {
+                    if ($alreadyExists && $document->isDeleted()) {
+                        $this->contents->remove($document);
+                    }
                     $document->setRevision(++$revision);
                     $this->documents->save($document);
                     $this->entityManager->flush();
