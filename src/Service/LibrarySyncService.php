@@ -6,9 +6,11 @@ namespace App\Service;
 
 use App\Dto\Sync\SyncLibrary;
 use App\Entity\Document;
+use App\Entity\PronunciationRule;
 use App\Entity\User;
 use App\Entity\UserSettings;
 use App\Repository\DocumentRepository;
+use App\Repository\PronunciationRuleRepository;
 use App\Repository\UserSettingsRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
@@ -21,6 +23,7 @@ final readonly class LibrarySyncService
     public function __construct(
         private EntityManagerInterface $entityManager,
         private DocumentRepository $documents,
+        private PronunciationRuleRepository $pronunciationRules,
         private UserSettingsRepository $settings,
         private ClockInterface $clock,
     ) {
@@ -39,7 +42,11 @@ final readonly class LibrarySyncService
         return $this->entityManager->wrapInTransaction(function () use ($user, $dto): array {
             $this->documents->lockLibrary($user);
             $settings = $this->settings->findForUser($user);
-            $revision = max($this->documents->getRevision($user), $settings?->getRevision() ?? 0);
+            $revision = max(
+                $this->documents->getRevision($user),
+                $settings?->getRevision() ?? 0,
+                $this->pronunciationRules->getRevision($user),
+            );
             $after = $dto->cursor === null ? 0 : (int) substr($dto->cursor, 2);
             if ($after > $revision) {
                 throw new BadRequestHttpException('The cursor is ahead of this library. Start with a null cursor.');
@@ -57,6 +64,14 @@ final readonly class LibrarySyncService
                 }
 
                 $id = Uuid::fromString($change['id'])->toRfc4122();
+                if ($change['entity'] === 'pronunciationRule') {
+                    if ($this->applyPronunciationRuleChange($user, $id, $change, $revision + 1)) {
+                        ++$revision;
+                    }
+
+                    continue;
+                }
+
                 $document = $this->documents->findDocument($user, $id);
                 if ($document === null) {
                     if (!isset($change['deletedAt']) && count(array_intersect(['title', 'sourceType', 'createdAt'], array_keys($change['fields']))) !== 3) {
@@ -82,6 +97,9 @@ final readonly class LibrarySyncService
             if ($settings !== null && $settings->getRevision() > $after) {
                 $changes[$settings->getRevision()] = $settings->toArray();
             }
+            foreach ($this->pronunciationRules->findChanges($user, $after) as $rule) {
+                $changes[$rule->getRevision()] = $rule->toArray();
+            }
             ksort($changes, SORT_NUMERIC);
 
             return [
@@ -91,18 +109,41 @@ final readonly class LibrarySyncService
         });
     }
 
+    private function applyPronunciationRuleChange(User $user, string $id, array $change, int $revision): bool
+    {
+        $rule = $this->pronunciationRules->findRule($user, $id);
+        if ($rule === null) {
+            if (!isset($change['deletedAt']) && !isset($change['fields']['pattern'], $change['fields']['replacement'], $change['fields']['language'])) {
+                throw new UnprocessableEntityHttpException('A new pronunciation rule requires pattern, replacement and language.');
+            }
+            $rule = new PronunciationRule($user, $id);
+        }
+
+        $changed = isset($change['deletedAt'])
+            ? $rule->delete($change['deletedAt'])
+            : $rule->merge($change['fields'], $change['updatedAt']);
+        if ($changed) {
+            $rule->setRevision($revision);
+            $this->entityManager->persist($rule);
+            $this->entityManager->flush();
+        }
+
+        return $changed;
+    }
+
     private function validateChange(array $change, int $latestAllowedTime): void
     {
-        if (($change['entity'] ?? null) === 'settings') {
+        $entity = $change['entity'] ?? null;
+        if ($entity === 'settings') {
             $this->validateSettingsChange($change, $latestAllowedTime);
 
             return;
         }
 
         if (array_diff(array_keys($change), ['entity', 'id', 'updatedAt', 'fields', 'deletedAt']) !== []
-            || ($change['entity'] ?? null) !== 'document'
+            || !in_array($entity, ['document', 'pronunciationRule'], true)
             || !is_string($change['id'] ?? null) || !Uuid::isValid($change['id'])) {
-            throw new UnprocessableEntityHttpException('Each change must identify a document by UUID.');
+            throw new UnprocessableEntityHttpException('Each change must identify a document or pronunciation rule by UUID.');
         }
 
         $deleted = array_key_exists('deletedAt', $change);
@@ -118,7 +159,12 @@ final readonly class LibrarySyncService
 
         $fields = $change['fields'] ?? null;
         if (!is_array($fields) || $fields === []) {
-            throw new UnprocessableEntityHttpException('Document fields must be a non-empty object.');
+            throw new UnprocessableEntityHttpException('Fields must be a non-empty object.');
+        }
+        if ($entity === 'pronunciationRule') {
+            $this->validatePronunciationRuleFields($fields);
+
+            return;
         }
         foreach ($fields as $name => $value) {
             $valid = match ($name) {
@@ -131,6 +177,20 @@ final readonly class LibrarySyncService
             };
             if (!$valid) {
                 throw new UnprocessableEntityHttpException('Unknown document field or invalid value: '.$name);
+            }
+        }
+    }
+
+    private function validatePronunciationRuleFields(array $fields): void
+    {
+        foreach ($fields as $name => $value) {
+            $valid = match ($name) {
+                'pattern', 'replacement' => is_string($value) && trim($value) !== '' && mb_strlen($value) <= 500,
+                'language' => is_string($value) && strlen($value) <= 64 && preg_match('/^[a-z]{1,8}(?:-[a-z0-9]{1,8})*$/iD', $value) === 1,
+                default => false,
+            };
+            if (!$valid) {
+                throw new UnprocessableEntityHttpException('Unknown pronunciation rule field or invalid value: '.$name);
             }
         }
     }
