@@ -11,3 +11,5 @@ framework:
 when@test:
     framework:
         test: true
+        mailer:
+            dsn: 'null://null'
