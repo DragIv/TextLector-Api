@@ -66,4 +66,5 @@ jobs:
           php8.4 bin/console lexik:jwt:generate-keypair --skip-if-exists
           php8.4 bin/console doctrine:migrations:migrate --no-interaction
           php8.4 bin/console about
+          php8.4 bin/console messenger:stop-workers --no-interaction
           REMOTE
