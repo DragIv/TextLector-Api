@@ -31,7 +31,7 @@ final class AccessTokenAuthenticator extends AbstractAuthenticator implements Au
     ) {
     }
 
-    public function supports(Request $request): ?bool
+    public function supports(Request $request): bool
     {
         return $request->headers->has('Authorization');
     }
@@ -71,7 +71,7 @@ final class AccessTokenAuthenticator extends AbstractAuthenticator implements Au
         return null;
     }
 
-    public function onAuthenticationFailure(Request $request, AuthenticationException $exception): ?Response
+    public function onAuthenticationFailure(Request $request, AuthenticationException $exception): JsonResponse
     {
         return $this->unauthorized('invalid_token', 'The access token is invalid or expired.');
     }

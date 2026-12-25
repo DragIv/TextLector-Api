@@ -57,6 +57,11 @@
         "symfony/polyfill-php82": "*"
     },
     "scripts": {
+        "lint:style": [
+            "@php vendor/bin/php-cs-fixer check src --rules=@PSR12,-line_ending --diff --using-cache=no",
+            "@php vendor/bin/php-cs-fixer check tests --rules=@PSR12,-line_ending --diff --using-cache=no"
+        ],
+        "analyse": "@php vendor/bin/phpstan analyse --configuration=vendor/phpstan/phpstan-doctrine/extension.neon --level=5 --no-progress src tests",
         "auto-scripts": {
             "cache:clear": "symfony-cmd",
             "assets:install %PUBLIC_DIR%": "symfony-cmd"
@@ -78,6 +83,9 @@
         }
     },
     "require-dev": {
+        "php-cs-fixer/shim": "^3.0",
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-doctrine": "^2.0",
         "phpunit/phpunit": "^12.5"
     }
 }

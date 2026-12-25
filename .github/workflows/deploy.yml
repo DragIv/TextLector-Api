@@ -55,7 +55,11 @@ jobs:
       - name: Lint PHP and Symfony configuration
         run: |
           find src config migrations public tests -name '*.php' -print0 | xargs -0 -n 1 php -l
+          composer lint:style
           php bin/console lint:yaml config
+
+      - name: Static analysis with PHPStan
+        run: composer analyse
 
       - name: Run API tests
         run: |
