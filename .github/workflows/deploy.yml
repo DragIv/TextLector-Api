@@ -1,0 +1,69 @@
+name: Deploy backend
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: textlector-api-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VPS_HOST: 195.133.49.190
+      DEPLOY_DIR: /var/www/textlector-api
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Configure SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          test -n "$DEPLOY_SSH_KEY"
+          test -n "$VPS_KNOWN_HOSTS"
+          install -d -m 700 ~/.ssh
+          umask 077
+          printf '%s\n' "$DEPLOY_SSH_KEY" | tr -d '\r' > ~/.ssh/textlector_api_deploy
+          printf '%s\n' "$VPS_KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<EOF
+          Host textlector-api
+            HostName $VPS_HOST
+            User textlector-deploy
+            IdentityFile ~/.ssh/textlector_api_deploy
+            IdentitiesOnly yes
+            BatchMode yes
+            StrictHostKeyChecking yes
+          EOF
+
+      - name: Check server configuration
+        run: ssh textlector-api "test -r '$DEPLOY_DIR/.env.local' && test -w '$DEPLOY_DIR' && php8.4 -v && test -x /usr/bin/composer"
+
+      - name: Upload backend files
+        run: |
+          rsync -rzc --delay-updates --delete-delay \
+            --exclude='/config/jwt/' \
+            .env composer.json composer.lock symfony.lock bin config migrations public src \
+            "textlector-api:$DEPLOY_DIR/"
+
+      - name: Install dependencies and migrate the database
+        run: |
+          ssh textlector-api "cd '$DEPLOY_DIR' && bash -se" <<'REMOTE'
+          export APP_ENV=prod APP_DEBUG=0
+          php8.4 /usr/bin/composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+          php8.4 /usr/bin/composer check-platform-reqs --no-dev
+          php8.4 bin/console lexik:jwt:generate-keypair --skip-if-exists
+          php8.4 bin/console doctrine:migrations:migrate --no-interaction
+          php8.4 bin/console about
+          REMOTE
