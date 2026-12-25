@@ -98,6 +98,25 @@ final class EmailLoginTest extends KernelTestCase
         self::assertArrayNotHasKey('refreshToken', $data);
     }
 
+    public function testUsedEmailCodeCannotBeVerifiedAgain(): void
+    {
+        $verification = [
+            'challengeId' => $this->requestCode(),
+            'code' => $this->readCodeFromQueuedEmail(),
+        ];
+
+        $firstResponse = $this->postJson('/v1/auth/email/verify', $verification);
+        self::assertSame(Response::HTTP_OK, $firstResponse->getStatusCode(), (string) $firstResponse->getContent());
+
+        self::getContainer()->get(EntityManagerInterface::class)->clear();
+
+        $secondResponse = $this->postJson('/v1/auth/email/verify', $verification);
+        self::assertSame(Response::HTTP_BAD_REQUEST, $secondResponse->getStatusCode(), (string) $secondResponse->getContent());
+        $data = json_decode($secondResponse->getContent(), true, 512, JSON_THROW_ON_ERROR);
+        self::assertArrayNotHasKey('accessToken', $data);
+        self::assertArrayNotHasKey('refreshToken', $data);
+    }
+
     private function readCodeFromQueuedEmail(): string
     {
         $messages = $this->mailQueue->getSent();
