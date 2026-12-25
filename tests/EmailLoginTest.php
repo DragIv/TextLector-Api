@@ -67,6 +67,39 @@ final class EmailLoginTest extends KernelTestCase
     public function testValidEmailCodeReturnsAnAccessTokenAndARefreshToken(): void
     {
         $challengeId = $this->requestCode();
+        $code = $this->readCodeFromQueuedEmail();
+
+        $response = $this->postJson('/v1/auth/email/verify', [
+            'challengeId' => $challengeId,
+            'code' => $code,
+        ]);
+        self::assertSame(Response::HTTP_OK, $response->getStatusCode(), (string) $response->getContent());
+        $data = json_decode($response->getContent(), true, 512, JSON_THROW_ON_ERROR);
+        self::assertSame('Bearer', $data['tokenType'] ?? null);
+        foreach (['accessToken', 'refreshToken'] as $name) {
+            self::assertIsString($data[$name] ?? null);
+            self::assertNotSame('', $data[$name]);
+        }
+    }
+
+    public function testIncorrectEmailCodeIsRejectedWithoutIssuingTokens(): void
+    {
+        $challengeId = $this->requestCode();
+        $code = $this->readCodeFromQueuedEmail();
+        $wrongCode = ($code[0] === '0' ? '1' : '0').substr($code, 1);
+
+        $response = $this->postJson('/v1/auth/email/verify', [
+            'challengeId' => $challengeId,
+            'code' => $wrongCode,
+        ]);
+        self::assertSame(Response::HTTP_BAD_REQUEST, $response->getStatusCode(), (string) $response->getContent());
+        $data = json_decode($response->getContent(), true, 512, JSON_THROW_ON_ERROR);
+        self::assertArrayNotHasKey('accessToken', $data);
+        self::assertArrayNotHasKey('refreshToken', $data);
+    }
+
+    private function readCodeFromQueuedEmail(): string
+    {
         $messages = $this->mailQueue->getSent();
         self::assertCount(1, $messages);
         self::getContainer()->get(MessageBusInterface::class)->dispatch(
@@ -78,17 +111,7 @@ final class EmailLoginTest extends KernelTestCase
         self::assertInstanceOf(Email::class, $email);
         self::assertSame(1, preg_match('/\b[0-9]{6}\b/', $email->getTextBody() ?? '', $code));
 
-        $response = $this->postJson('/v1/auth/email/verify', [
-            'challengeId' => $challengeId,
-            'code' => $code[0],
-        ]);
-        self::assertSame(Response::HTTP_OK, $response->getStatusCode(), (string) $response->getContent());
-        $data = json_decode($response->getContent(), true, 512, JSON_THROW_ON_ERROR);
-        self::assertSame('Bearer', $data['tokenType'] ?? null);
-        foreach (['accessToken', 'refreshToken'] as $name) {
-            self::assertIsString($data[$name] ?? null);
-            self::assertNotSame('', $data[$name]);
-        }
+        return $code[0];
     }
 
     private function requestCode(): string
