@@ -3,17 +3,67 @@ name: Deploy backend
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: textlector-api-production
+  group: ${{ github.event_name == 'pull_request' && github.ref || 'textlector-api-production' }}
   cancel-in-progress: false
 
 jobs:
+  checks:
+    name: Lint and API tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      APP_ENV: test
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: textlector_test
+          POSTGRES_USER: textlector_test
+          POSTGRES_PASSWORD: textlector_test
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U textlector_test -d textlector_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: amqp, pdo_pgsql, sodium
+          coverage: none
+
+      - name: Install test dependencies
+        run: |
+          composer validate --strict
+          composer install --no-interaction --prefer-dist
+
+      - name: Lint PHP and Symfony configuration
+        run: |
+          find src config migrations public tests -name '*.php' -print0 | xargs -0 -n 1 php -l
+          php bin/console lint:yaml config
+
+      - name: Run API tests
+        run: |
+          php bin/console doctrine:migrations:migrate --no-interaction
+          php vendor/bin/phpunit
+
   deploy:
+    needs: checks
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
