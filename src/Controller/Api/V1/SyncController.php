@@ -17,8 +17,12 @@ use Symfony\Component\Security\Http\Attribute\CurrentUser;
 final class SyncController
 {
     #[Route('/v1/sync', methods: ['POST'], format: 'json')]
-    public function sync(#[MapRequestPayload] SyncLibrary $dto, #[CurrentUser] User $user, LibrarySyncService $library, InboxLinkRepository $links,): JsonResponse {
-        
+    public function sync(
+        #[MapRequestPayload] SyncLibrary $dto,
+        #[CurrentUser] User $user,
+        LibrarySyncService $library,
+        InboxLinkRepository $links,
+    ): JsonResponse {
         $result = $library->sync($user, $dto);
         if ($dto->includeInbox) {
             $result['inbox'] = array_map(static fn (InboxLink $link): array => $link->toArray(), $links->findPending($user));
