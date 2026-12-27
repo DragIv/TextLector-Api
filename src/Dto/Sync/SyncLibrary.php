@@ -15,7 +15,6 @@ final readonly class SyncLibrary
         #[Assert\Count(max: 100)]
         #[Assert\All([new Assert\Type('array')])]
         public array $changes = [],
-        public bool $includeInbox = false,
     ) {
     }
 }

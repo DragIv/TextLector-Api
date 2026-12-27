@@ -24,9 +24,7 @@ final class SyncController
         InboxLinkRepository $links,
     ): JsonResponse {
         $result = $library->sync($user, $dto);
-        if ($dto->includeInbox) {
-            $result['inbox'] = array_map(static fn (InboxLink $link): array => $link->toArray(), $links->findPending($user));
-        }
+        $result['inbox'] = array_map(static fn (InboxLink $link): array => $link->toArray(), $links->findPending($user));
 
         return new JsonResponse($result, headers: ['Cache-Control' => 'no-store']);
     }
