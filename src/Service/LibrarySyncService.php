@@ -171,6 +171,7 @@ final readonly class LibrarySyncService
             $valid = match ($name) {
                 'title' => is_string($value) && trim($value) !== '' && mb_strlen($value) <= 500,
                 'sourceType' => is_string($value) && preg_match('/^(manual|txt|pdf|epub|fb2|docx|camera|url)$/D', $value) === 1,
+                'language' => $this->isValidLanguageCode($value),
                 'isFavorite' => is_bool($value),
                 'createdAt', 'lastOpenedAt' => is_int($value) && $value >= 0 && $value <= $latestAllowedTime,
                 'wordCount', 'estimatedReadingMinutes', 'totalParagraphs', 'lastParagraphIndex' => is_int($value) && $value >= 0 && $value <= 2147483647,
@@ -187,7 +188,7 @@ final readonly class LibrarySyncService
         foreach ($fields as $name => $value) {
             $valid = match ($name) {
                 'pattern', 'replacement' => is_string($value) && trim($value) !== '' && mb_strlen($value) <= 500,
-                'language' => is_string($value) && strlen($value) <= 64 && preg_match('/^[a-z]{1,8}(?:-[a-z0-9]{1,8})*$/iD', $value) === 1,
+                'language' => $this->isValidLanguageCode($value),
                 default => false,
             };
             if (!$valid) {
@@ -209,6 +210,7 @@ final readonly class LibrarySyncService
         }
         foreach ($fields as $name => $value) {
             $valid = match ($name) {
+                'engine', 'voiceId' => is_string($value) && trim($value) !== '' && mb_strlen($value) <= 128 && !str_contains($value, "\x00"),
                 'speechSpeed' => (is_int($value) || is_float($value)) && $value >= 0.5 && $value <= 2,
                 'fontSize' => is_int($value) && $value >= 12 && $value <= 24,
                 'themeMode' => in_array($value, ['system', 'light', 'dark'], true),
@@ -218,6 +220,11 @@ final readonly class LibrarySyncService
                 throw new UnprocessableEntityHttpException('Unknown settings field or invalid value: '.$name);
             }
         }
+    }
+
+    private function isValidLanguageCode(mixed $value): bool
+    {
+        return is_string($value) && strlen($value) <= 64 && preg_match('/^[a-z]{1,8}(?:-[a-z0-9]{1,8})*$/iD', $value) === 1;
     }
 
     private function validateTimestamp(mixed $timestamp, int $latestAllowedTime): void
