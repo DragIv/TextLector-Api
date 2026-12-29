@@ -14,4 +14,5 @@ security:
             entry_point: App\Security\AccessTokenAuthenticator
     access_control:
         - { path: ^/v1/voices\.json$, roles: PUBLIC_ACCESS }
+        - { path: '^/v1/(?:sync|documents/[^/]+/content|inbox(?:/[^/]+)?)/?$', roles: SYNC_SUBSCRIPTION_ACTIVE }
         - { path: ^/v1/, roles: IS_AUTHENTICATED_FULLY }
